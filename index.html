@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personality Style & Career Drivers Assessment</title>
+  <meta name="description" content="Discover your personality profile and career drivers with validated PSI and RSI assessments. Login to save results and receive PDF reports via email.">
+  <!-- Modern Fonts from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Background Glowing Orbs -->
+  <div class="glow-orb" id="orb-left"></div>
+  <div class="glow-orb" id="orb-right"></div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Loading...</div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header Area (hidden until logged in) -->
+    <header style="display: none;">
+      <div class="header-top-row">
+        <div class="brand">
+          <h1>Personality & Career Anchors</h1>
+          <p>Discover your profile and matching career drivers</p>
+        </div>
+
+        <!-- User Profile Badge -->
+        <div class="user-badge collapsed" id="user-badge">
+          <div class="user-avatar" id="user-avatar-letter">U</div>
+          <div class="user-badge-icon" aria-hidden="true">▾</div>
+          <div class="user-badge-details">
+            <span class="user-name" id="user-display-name">User</span>
+            <button class="logout-btn" id="logout-btn">Logout</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation tabs -->
+      <div class="nav-bar">
+        <button class="nav-btn active" id="nav-home">
+          <span>🏠</span> Home
+        </button>
+        <button class="nav-btn" id="nav-psi">
+          <span>⚡</span> Personality (PSI)
+        </button>
+        <button class="nav-btn" id="nav-rsi">
+          <span>🎯</span> Career Drivers (RSI)
+        </button>
+      </div>
+    </header>
+
+    <!-- 0. AUTH VIEW (Login / Signup) -->
+    <section id="auth-view" class="view active">
+      <div class="auth-wrapper">
+        <div class="auth-card">
+          <!-- Brand -->
+          <div class="auth-brand">
+            <div class="auth-icon">🧠</div>
+            <h2>Welcome</h2>
+            <p>Sign in to access your assessments</p>
+          </div>
+
+          <!-- Tab Switcher -->
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-login">Login</button>
+            <button class="auth-tab" id="tab-signup">Sign Up</button>
+          </div>
+
+          <!-- Error Banner -->
+          <div class="auth-error-banner" id="auth-error-banner">
+            <span>⚠️</span>
+            <span class="error-text">An error occurred</span>
+          </div>
+
+          <!-- Login Form -->
+          <form class="auth-form" id="login-form" novalidate>
+            <div class="form-group">
+              <label for="login-email">Email Address</label>
+              <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email">
+              <div class="form-error">Error</div>
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+              <div class="form-error">Error</div>
+            </div>
+
+            <div class="forgot-password-row">
+              <button type="button" class="forgot-password-link" id="forgot-password-btn">Forgot password?</button>
+            </div>
+
+            <button type="submit" class="auth-submit-btn" id="login-submit-btn">
+              <span class="btn-text">Sign In</span>
+              <span class="btn-spinner"></span>
+            </button>
+
+            <div class="auth-divider">
+              <span>or</span>
+            </div>
+
+            <button type="button" class="google-btn" id="google-signin-btn">
+              <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+              Sign in with Google
+            </button>
+
+            <div class="auth-footer">
+              Don't have an account? <button type="button" onclick="document.getElementById('tab-signup').click()">Sign up</button>
+            </div>
+          </form>
+
+          <!-- Signup Form -->
+          <form class="auth-form" id="signup-form" style="display: none;" novalidate>
+            <div class="form-group">
+              <label for="signup-name">Full Name</label>
+              <input type="text" id="signup-name" placeholder="John Doe" autocomplete="name">
+              <div class="form-error">Error</div>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-email">Email Address</label>
+              <input type="email" id="signup-email" placeholder="you@example.com" autocomplete="email">
+              <div class="form-error">Error</div>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-phone">Phone Number</label>
+              <input type="tel" id="signup-phone" placeholder="+91 98765 43210" autocomplete="tel">
+              <div class="form-error">Error</div>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-password">Password</label>
+              <input type="password" id="signup-password" placeholder="Min. 6 characters" autocomplete="new-password">
+              <div class="form-error">Error</div>
+              <div class="password-strength">
+                <div class="strength-bar"></div>
+                <div class="strength-bar"></div>
+                <div class="strength-bar"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-confirm-password">Confirm Password</label>
+              <input type="password" id="signup-confirm-password" placeholder="Re-enter password" autocomplete="new-password">
+              <div class="form-error">Error</div>
+            </div>
+
+            <button type="submit" class="auth-submit-btn" id="signup-submit-btn">
+              <span class="btn-text">Create Account</span>
+              <span class="btn-spinner"></span>
+            </button>
+
+            <div class="auth-footer">
+              Already have an account? <button type="button" onclick="document.getElementById('tab-login').click()">Sign in</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. HOME VIEW -->
+    <main id="home-view" class="view">
+      <div class="results-header-box" style="margin-bottom: 3rem;">
+        <h2 class="results-subtitle" style="font-size: 2rem;">Assessment Dashboard</h2>
+        <p class="results-desc">
+          Identify your psychological strengths and key professional motivations using these two validated scientific
+          questionnaires. Select an assessment below to get started.
+        </p>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- PSI Assessment Card -->
+        <div class="assessment-card psi-card" id="card-psi">
+          <div>
+            <div class="card-icon">⚡</div>
+            <h2>Personality Style Inventory (PSI)</h2>
+            <p>
+              Based on Carl Jung and Myers-Briggs dimensions, this assessment measures your preferences across
+              Introversion/Extraversion, Intuition/Sensing, Thinking/Feeling, and Perceiving/Judging to determine your
+              4-letter personality archetype.
+            </p>
+            <div class="assessment-meta">
+              <span>⏱️ 10-15 mins</span>
+              <span>📝 32 Questions</span>
+            </div>
+          </div>
+          <button class="start-btn">Start PSI Assessment</button>
+        </div>
+
+        <!-- RSI Assessment Card -->
+        <div class="assessment-card rsi-card" id="card-rsi">
+          <div>
+            <div class="card-icon">🎯</div>
+            <h2>Career Drivers Inventory (RSI)</h2>
+            <p>
+              Examines what factors truly anchor and motivate your career choices (e.g. Autonomy, Status, Security,
+              Expertise, Creativity). Helps identify the work environments and roles that align with your core
+              professional drivers.
+            </p>
+            <div class="assessment-meta">
+              <span>⏱️ 10-15 mins</span>
+              <span>📝 36 Questions</span>
+            </div>
+          </div>
+          <button class="start-btn">Start RSI Assessment</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 2. QUIZ VIEW -->
+    <section id="quiz-view" class="view">
+      <div class="quiz-panel">
+        <div class="quiz-header">
+          <div class="quiz-title">
+            <span id="quiz-title-icon">📝</span>
+            <span id="quiz-title-text">Personality Style Inventory</span>
+          </div>
+          <div class="quiz-progress-text" id="quiz-progress-text">Question 1 of 32</div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <!-- Point Distribution Explainer Alert -->
+        <div class="info-alert">
+          <span class="icon">ℹ️</span>
+          <div>
+            <strong>Point Allocation:</strong> For each pair of statements, distribute exactly <strong
+              id="max-points-label">5</strong> points between them.
+            Give more points to the statement that describes you better. If a statement doesn't describe you at all,
+            assign it 0.
+          </div>
+        </div>
+
+        <!-- Questions Columns Grid -->
+        <div class="question-container">
+          <!-- Option A Card -->
+          <div class="option-box" id="card-opt-a">
+            <div class="option-code" id="opt-a-code">Option A</div>
+            <div class="option-text" id="opt-a-text">Statement text for Option A.</div>
+          </div>
+
+          <!-- Dynamic Slider / Controls -->
+          <div class="allocation-control">
+            <div class="score-indicators">
+              <div class="score-badge" id="badge-score-a">-</div>
+              <div style="font-size: 0.8rem; color: var(--text-dark); align-self: center;">VS</div>
+              <div class="score-badge" id="badge-score-b">-</div>
+            </div>
+
+            <div class="slider-container" id="slider-wrapper">
+              <!-- JS Generates Slider here -->
+            </div>
+
+            <div class="allocation-helper">Drag slider or choose quick values:</div>
+
+            <!-- Quick Values Pills -->
+            <div class="quick-buttons" id="quick-select-buttons">
+              <!-- JS Generates Quick Buttons here -->
+            </div>
+          </div>
+
+          <!-- Option B Card -->
+          <div class="option-box" id="card-opt-b">
+            <div class="option-code" id="opt-b-code">Option B</div>
+            <div class="option-text" id="opt-b-text">Statement text for Option B.</div>
+          </div>
+        </div>
+
+        <!-- Quiz Navigation Action Buttons -->
+        <div class="quiz-actions">
+          <button class="btn-secondary" id="btn-back">⬅️ Back</button>
+          <button class="btn-secondary" id="btn-reset">🔄 Reset Test</button>
+          <button class="btn-primary" id="btn-next" disabled>Next Question ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RESULTS VIEW -->
+    <section id="results-view" class="view">
+      <!-- Main Results Heading Card -->
+      <div class="results-header-box">
+        <div class="badge-personality" id="results-type-badge">INTJ</div>
+        <h2 class="results-subtitle" id="results-type-title">PERSONALITY TYPE: INTJ — DESIGNER</h2>
+        <p class="results-desc" id="results-type-desc">
+          Strategic, analytical and independent. Individuals with this profile excel at conceptual planning,
+          problem‑solving and designing efficient systems.
+        </p>
+      </div>
+
+      <!-- Comparison Metrics Panel (PSI Dimensions or RSI Anchors Grid) -->
+      <div id="results-dimensions">
+        <!-- JS inserts comparative bars or anchor cards here -->
+      </div>
+
+      <!-- Detailed breakdown sheets (PSI Traits or RSI Graphs) -->
+      <div id="results-details">
+        <!-- JS inserts accordion panels or ranked graphs here -->
+      </div>
+
+      <!-- Action Footer (Save PDF, Print, Email, Restart) -->
+      <div class="action-buttons-group">
+        <button class="btn-secondary" id="btn-print">🖨️ Print / Save as PDF</button>
+        <button class="btn-primary" onclick="showView('home-view')">🔄 Back to Dashboard</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Firebase SDKs (v9 compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- jsPDF + html2canvas for PDF Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+  <!-- Application Modules -->
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+  <script src="pdf-email.js"></script>
+</body>
+
+</html>
